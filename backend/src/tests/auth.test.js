@@ -133,6 +133,19 @@ describe("Auth API", () => {
         expect(response.body.message).toBe("Invalid email or password");
     });
 
+    test("POST /api/auth/login - non-existent email", async () => {
+        const response = await request(app)
+            .post("/api/auth/login")
+            .send({
+                email: "nonexistent@example.com",
+                password: "anypassword"
+            });
+
+        expect(response.statusCode).toBe(401);
+        expect(response.body.message).toBe("Invalid email or password");
+        expect(response.body).not.toHaveProperty("token");
+    });
+
     test("POST /api/auth/register - validation error", async () => {
         const response = await request(app)
             .post("/api/auth/register")
